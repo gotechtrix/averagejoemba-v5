@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Average Joe's MBA — Stop being the whole system.</title>
+<meta name="description" content="Most owners aren't failing because they're lazy — they're stuck being the whole system. The Average Joe's MBA helps you learn what matters, build smarter systems, and grow with confidence without doing it all alone.">
+<meta name="theme-color" content="#E0A500">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800;900&family=Bitter:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF8F0; --surface:#FFFFFF; --surface-2:#F3EEE0;
+    --ink:#23201A; --muted:#6B6557; --line:#E2DAC8;
+    --accent:#C8881A; --accent-ink:#23201A; --accent-2:#1F6F54;
+    --font-display:'Bitter',serif; --font-body:'Inter',sans-serif;
+    --radius:10px; --bw:2px; --shadow:0 8px 26px rgba(35,32,26,.10);
+    --hero-bg:#FBF8F0; --display-up:none; --display-ls:-.01em;
+  }
+  [data-vibe="modern-school"]{
+    --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F4F7FB;
+    --ink:#10243B; --muted:#5B6B7C; --line:#E3E9F0;
+    --accent:#F2B70C; --accent-ink:#10243B; --accent-2:#0E5AA7;
+    --font-display:'Plus Jakarta Sans',sans-serif; --font-body:'Inter',sans-serif;
+    --radius:16px; --bw:1px; --shadow:0 12px 34px rgba(16,36,59,.10);
+    --hero-bg:linear-gradient(180deg,#F4F7FB,#FFFFFF); --display-up:none; --display-ls:-.02em;
+  }
+  [data-vibe="blue-collar"]{
+    --bg:#15140F; --surface:#1E1C15; --surface-2:#262219;
+    --ink:#F6F1E2; --muted:#A9A18C; --line:#39342A;
+    --accent:#F7C81E; --accent-ink:#15140F; --accent-2:#F7C81E;
+    --font-display:'Oswald',sans-serif; --font-body:'Inter',sans-serif;
+    --radius:4px; --bw:3px; --shadow:0 10px 30px rgba(0,0,0,.5);
+    --hero-bg:#15140F; --display-up:uppercase; --display-ls:.01em;
+  }
+  [data-vibe="retro-campus"]{
+    --bg:#FBF3E4; --surface:#FFFDF7; --surface-2:#F5E7CE;
+    --ink:#3A1F1A; --muted:#7A5C4E; --line:#E7D2AE;
+    --accent:#C7402E; --accent-ink:#FFFDF7; --accent-2:#1C5C6B;
+    --font-display:'Alfa Slab One',serif; --font-body:'Archivo',sans-serif;
+    --radius:8px; --bw:2px; --shadow:0 8px 24px rgba(58,31,26,.14);
+    --hero-bg:#FBF3E4; --display-up:none; --display-ls:0;
+  }
+  [data-vibe="secret-sauce"]{
+    --bg:#140C0B; --surface:#1F1413; --surface-2:#2A1A18;
+    --ink:#FFF3E9; --muted:#C7A99B; --line:#3D2925;
+    --accent:#E23A2E; --accent-ink:#FFF3E9; --accent-2:#F7C81E;
+    --font-display:'Anton',sans-serif; --font-body:'Inter',sans-serif;
+    --radius:6px; --bw:3px; --shadow:0 14px 40px rgba(0,0,0,.55);
+    --hero-bg:radial-gradient(1000px 460px at 75% -10%,rgba(226,58,46,.32),transparent 60%),#140C0B;
+    --display-up:uppercase; --display-ls:.01em;
+  }
+  [data-vibe="operator"]{
+    --bg:#F7F9FB; --surface:#FFFFFF; --surface-2:#EEF3F8;
+    --ink:#16202B; --muted:#64748B; --line:#E2E8F0;
+    --accent:#0EA5A0; --accent-ink:#FFFFFF; --accent-2:#2563EB;
+    --font-display:'Plus Jakarta Sans',sans-serif; --font-body:'Inter',sans-serif;
+    --radius:14px; --bw:1px; --shadow:0 10px 30px rgba(22,32,43,.08);
+    --hero-bg:linear-gradient(180deg,#EEF3F8,#F7F9FB); --display-up:none; --display-ls:-.02em;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+  h1,h2,h3,.display{font-family:var(--font-display);line-height:1.06;text-transform:var(--display-up);letter-spacing:var(--display-ls);font-weight:800}
+  [data-vibe="secret-sauce"] h1,[data-vibe="secret-sauce"] h2,[data-vibe="secret-sauce"] h3,
+  [data-vibe="retro-campus"] h1,[data-vibe="retro-campus"] h2,[data-vibe="retro-campus"] h3{font-weight:400}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1120px,92%);margin-inline:auto}
+  .eyebrow{font-family:var(--font-body);display:inline-block;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;color:var(--accent);margin-bottom:.6rem}
+  section{padding:clamp(3rem,6vw,5.5rem) 0}
+  .lead{font-size:1.12rem;color:var(--muted)}
+
+  .btn{font-family:var(--font-body);display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem;padding:.95rem 1.5rem;border-radius:var(--radius);border:var(--bw) solid var(--ink);cursor:pointer;transition:transform .14s,filter .18s,background .18s;line-height:1}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:var(--bg)}
+  .btn-text{background:transparent;border-color:transparent;color:var(--accent);padding-left:.3rem}
+  .btn-text:hover{text-decoration:underline;text-underline-offset:4px}
+
+  header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--bw) solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:800;font-size:1.05rem;text-transform:var(--display-up)}
+  .brand img{width:40px;height:40px;border-radius:8px;border:var(--bw) solid var(--line);object-fit:cover}
+  .navlinks{display:flex;align-items:center;gap:1.4rem;font-weight:600}
+  .navlinks a:not(.btn){color:var(--muted);font-size:.95rem}
+  .navlinks a:not(.btn):hover{color:var(--ink)}
+  .menu-btn{display:none;background:var(--ink);color:var(--bg);border:0;width:44px;height:40px;border-radius:8px;font-size:1.3rem;cursor:pointer}
+
+  .hero{background:var(--hero-bg);border-bottom:var(--bw) solid var(--line)}
+  .hero .wrap{display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center;padding:clamp(2.6rem,5vw,4.6rem) 0}
+  .hero h1{font-size:clamp(2.2rem,5.4vw,4rem);margin:.4rem 0 .2rem}
+  .hero .supp{font-family:var(--font-display);font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--accent-2);margin:.6rem 0 0;font-weight:700}
+  .hero p.exp{font-size:1.1rem;color:var(--muted);max-width:48ch;margin:1.1rem 0 1.7rem}
+  .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+  .logo-badge{background:var(--surface);border:var(--bw) solid var(--line);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);padding:14px}
+  .logo-badge img{width:100%;border-radius:var(--radius);display:block}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+  .head{max-width:760px;margin-bottom:2.2rem}
+  .head.center{margin-inline:auto;text-align:center}
+  .head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin:.4rem 0}
+  .figure{border:var(--bw) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .mini{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .mini .ic{font-size:1.6rem;margin-bottom:.5rem}
+  .mini .opt{font-family:var(--font-body);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+  .mini h3{font-size:1.16rem;margin-bottom:.35rem}
+  .mini p{color:var(--muted);font-size:.98rem}
+
+  .callout{background:var(--accent);color:var(--accent-ink);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem 1.6rem;font-family:var(--font-display);font-weight:800;font-size:clamp(1.1rem,2.4vw,1.5rem);text-align:center;margin-top:1.8rem;line-height:1.25}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .pillar{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.7rem}
+  .pillar .tag{font-family:var(--font-display);font-size:1.4rem;color:var(--accent-2);font-weight:800}
+  .pillar h3{font-size:1.22rem;margin:.5rem 0}
+  .pillar p{color:var(--muted)}
+  .pillar .n{font-family:var(--font-display);font-size:.95rem;color:var(--accent);font-weight:800;letter-spacing:.1em}
+
+  .band{background:var(--surface-2);border-top:var(--bw) solid var(--line);border-bottom:var(--bw) solid var(--line)}
+  .checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.4rem;margin-top:.6rem}
+  .checks li{display:flex;gap:.7rem;align-items:flex-start;font-size:1.02rem}
+  .checks li::before{content:"✓";color:var(--accent-ink);background:var(--accent);width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;font-weight:800;font-size:.85rem;flex:0 0 24px;margin-top:.15rem}
+
+  .lib-list{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+  .lib-list span{font-family:var(--font-body);font-weight:600;font-size:.9rem;background:var(--surface);border:var(--bw) solid var(--line);border-radius:999px;padding:.45rem .9rem}
+
+  .events{display:grid;gap:1.1rem}
+  .event{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem 1.5rem}
+  .event .ev-l{display:flex;gap:1.1rem;align-items:center;min-width:260px;flex:1}
+  .event .date{font-family:var(--font-display);text-align:center;line-height:1;background:var(--accent);color:var(--accent-ink);border-radius:var(--radius);padding:.7rem .9rem;min-width:74px}
+  .event .date .d{font-size:1.7rem;font-weight:800;display:block}
+  .event .date .m{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+  .event h3{font-size:1.2rem}
+  .event .meta{color:var(--muted);font-size:.95rem}
+
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .rev{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .rev .stars{color:var(--accent);letter-spacing:2px;margin-bottom:.5rem}
+  .rev p{flex:1}
+  .rev .who{margin-top:1rem;font-weight:700;font-size:.95rem}
+  .rev .who span{display:block;color:var(--muted);font-weight:500;font-size:.82rem}
+
+  .cta{background:var(--accent);color:var(--accent-ink);border-top:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink);text-align:center}
+  .cta h2{font-size:clamp(2rem,5vw,3.4rem)}
+  .cta .hero-cta{justify-content:center;margin-top:1.5rem}
+  .cta .btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .cta .btn-line{border-color:var(--ink);color:var(--accent-ink)}
+  .cta .btn-line:hover{background:var(--ink);color:var(--bg)}
+
+  footer{background:var(--surface-2);border-top:var(--bw) solid var(--line);padding:2.6rem 0 1.8rem;color:var(--muted)}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.6rem;padding-bottom:1.6rem;border-bottom:var(--bw) solid var(--line)}
+  footer h5{font-family:var(--font-body);color:var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;margin-bottom:.7rem}
+  footer ul{list-style:none;display:grid;gap:.45rem}
+  footer .legacy{font-family:var(--font-display);color:var(--accent-2);font-weight:800;font-size:1.05rem}
+  .foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding-top:1.3rem;font-size:.85rem}
+  .foot-bot a{color:var(--muted);font-weight:600}.foot-bot a:hover{color:var(--accent)}
+
+  .fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.85rem 1.2rem;font-family:var(--font-body);font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.28);display:flex;align-items:center;gap:.5rem}
+  .panel{position:fixed;top:0;right:0;height:100%;width:min(380px,92vw);background:var(--surface);border-left:var(--bw) solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,.2);z-index:70;transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;padding:1.3rem 1.3rem 3rem}
+  .panel.open{transform:translateX(0)}
+  .panel h4{font-family:var(--font-display);font-size:1.2rem;margin-bottom:.2rem}
+  .panel .sub{color:var(--muted);font-size:.85rem;margin-bottom:1rem}
+  .panel .close{position:absolute;top:1rem;right:1rem;background:var(--surface-2);border:var(--bw) solid var(--line);border-radius:8px;width:34px;height:34px;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+  .ctl{margin:1.2rem 0}
+  .ctl .lbl{font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.55rem;display:block;color:var(--ink)}
+  .opts{display:flex;flex-wrap:wrap;gap:.45rem}
+  .opt2{font-family:var(--font-body);font-size:.85rem;padding:.45rem .7rem;border:var(--bw) solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer;font-weight:600}
+  .opt2.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+  .logos button{padding:0;border:var(--bw) solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:1}
+  .logos button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+  .logos img{width:100%;height:100%;object-fit:cover}
+  .panel .hint{font-size:.78rem;color:var(--muted);margin-top:.4rem}
+
+  @media(max-width:860px){
+    .hero .wrap,.grid2{grid-template-columns:1fr}
+    .pillars,.grid3,.revs{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .checks{grid-template-columns:1fr}
+    .navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:var(--bw) solid var(--line);padding:.5rem 4%}
+    .navlinks.open{display:flex}
+    .navlinks a:not(.btn){padding:.7rem 0}
+    .nav{position:relative}
+    .menu-btn{display:block}
+    .hero .logo-badge{order:-1;max-width:340px}
+    .foot-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body data-vibe="field-guide">
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img id="navLogo" src="logo-05.jpg" alt="The Average Joe's MBA"> Average Joe's MBA</a>
+    <nav class="navlinks" id="nav">
+      <a href="#problem">The Problem</a>
+      <a href="#solution">The Solution</a>
+      <a href="#library">Living Library</a>
+      <a href="#events">Events</a>
+      <a href="https://averagejoemba.com/apply" class="btn btn-primary" style="padding:.6rem 1rem;font-size:.92rem">Apply</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. PROBLEM-FIRST HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">For owners wearing every hat</span>
+        <h1>You started a business. Somehow, you became the whole system.</h1>
+        <p class="supp js-tagline">Learn it. Build it. Own it.</p>
+        <p class="exp">Most small business owners aren't failing because they're lazy. They're stuck because they're guessing, improvising, and running marketing, sales, operations, finances, systems, hiring, and customer service from inside their own head. The Average Joe's MBA helps you learn what matters, build smarter systems, and grow with confidence — <strong>without doing it all alone.</strong></p>
+        <div class="hero-cta">
+          <a href="https://averagejoemba.com/apply" class="btn btn-primary">Apply Now →</a>
+          <a href="#events" class="btn btn-line">Attend a Live Event</a>
+          <a href="#library" class="btn btn-text">Explore the Living Library →</a>
+        </div>
+        <p class="supp js-supp" style="font-size:.95rem;margin-top:1.2rem;opacity:.85">Build smarter systems. Grow with confidence.</p>
+      </div>
+      <div class="logo-badge"><img id="heroLogo" src="logo-05.jpg" alt="The Average Joe's MBA logo"></div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEM -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">The real problem</span>
+        <h2>It's not effort. It's owner dependency.</h2>
+        <p class="lead">If everything depends on you, you don't own a business — you own a job with more paperwork.</p>
+      </div>
+      <div class="grid3">
+        <div class="mini"><div class="ic">🧠</div><h3>You are the process</h3><p>Everything lives in your head, your inbox, your phone, or your memory.</p></div>
+        <div class="mini"><div class="ic">⛔</div><h3>You are the bottleneck</h3><p>Decisions, approvals, fixes, customer follow-ups, and next steps all run through you.</p></div>
+        <div class="mini"><div class="ic">🎲</div><h3>You are tired of guessing</h3><p>Marketing feels random. Systems feel scattered. Delegation feels risky.</p></div>
+        <div class="mini"><div class="ic">📚</div><h3>You've learned, but not implemented</h3><p>Courses, books, podcasts, and YouTube give information — but not always traction.</p></div>
+        <div class="mini"><div class="ic">🙅</div><h3>You need help, not another guru</h3><p>You want practical guidance from people who are actually running businesses.</p></div>
+        <div class="mini"><div class="ic">🧰</div><h3>You need support, not just advice</h3><p>Knowing what to do is one thing. Getting it built, documented, delegated, and followed through is another.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BAD ALTERNATIVES -->
+  <section id="alternatives" class="band">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Why you're still stuck</span>
+        <h2>Most options leave owners stuck in a bad place.</h2>
+      </div>
+      <div class="grid3">
+        <div class="mini"><div class="opt">Option 1</div><h3>Traditional business education</h3><p>Good for theory. Expensive. Slow. Often disconnected from the messy reality of small business.</p></div>
+        <div class="mini"><div class="opt">Option 2</div><h3>Online guru courses</h3><p>Loud promises. Big energy. Little accountability. Usually built to sell the next course, not fix your business.</p></div>
+        <div class="mini"><div class="opt">Option 3</div><h3>DIY everything</h3><p>Cheap upfront. Expensive over time. You keep Googling, guessing, duct-taping, and hoping it all holds together.</p></div>
+        <div class="mini"><div class="opt">Option 4</div><h3>Hiring help too early</h3><p>You hire someone before the process exists. Now you have a people problem sitting on top of a systems problem.</p></div>
+        <div class="mini"><div class="opt">Option 5</div><h3>Outsourcing without ownership</h3><p>Someone does it for you, but you never understand it, own it, or build a repeatable system around it.</p></div>
+        <div class="mini" style="background:var(--ink);color:#fff;justify-content:center"><h3 style="color:#fff">So what actually works?</h3><p style="color:#cfcfcf">Not more information. Education, coaching, systems, accountability, and support — working together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SOLUTION -->
+  <section id="solution">
+    <div class="wrap">
+      <div class="head center">
+        <span class="eyebrow">The practical middle path</span>
+        <h2>Built for real small business owners.</h2>
+        <p class="lead">The Average Joe's MBA combines plain-English education, real coaching, accountability, systems, SOPs, and practical support — so you can stop guessing and start building a business that runs with more clarity, consistency, and confidence.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><div class="n">01</div><div class="tag">Learn it</div><h3>Practical education</h3><p>No jargon, debt, or business-school nonsense. Learn the pieces that matter most for marketing, operations, financial clarity, AI, systems, delegation, and growth.</p></div>
+        <div class="pillar"><div class="n">02</div><div class="tag">Build it</div><h3>Coaching &amp; accountability</h3><p>Coaching, advising, and done-with-you help so ideas turn into action. Not someday. Not "when things slow down." Built into the work.</p></div>
+        <div class="pillar"><div class="n">03</div><div class="tag">Own it</div><h3>Systems &amp; support</h3><p>Systems, SOPs, workflows, and support structures that help you delegate, outsource, and focus on the highest and best use of your time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ORIGIN STORY -->
+  <section class="band" id="story">
+    <div class="wrap grid2">
+      <div class="figure"><img src="story.jpg" alt="Chris and Brandon at a live event"></div>
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2>Started as a dare. Built for owners.</h2>
+        <p style="color:var(--muted);margin-top:1rem">Chris and Brandon didn't set out to build another business-education brand. It started with a joke, a dare, a podcast episode, and a simple presentation built from real business lessons. Then people kept asking for more. The first live event sold out. The second sold out faster. That was the moment they realized they'd accidentally started something real.</p>
+        <p style="color:var(--muted);margin-top:.8rem">The Average Joe's MBA exists because real owners responded to real lessons from people still in the trenches.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHAT THIS IS -->
+  <section id="what">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">What this is</span>
+        <h2>The Secret Sauce was the spark. The MBA is the system.</h2>
+        <p class="lead">The Secret Sauce live events opened the door. The Average Joe's MBA turns that practical energy into an ongoing resource: live events, a Living Library, courses, coaching, accountability, SOPs, systems, and support. Not a shelf of confusing books or another overpriced course — a practical roadmap for owners who want to build smarter and grow with confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. WHO IT IS FOR -->
+  <section class="band" id="who">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Who it's for</span>
+        <h2>Built for the owner still wearing every hat.</h2>
+        <p class="lead">This is for you if…</p>
+      </div>
+      <ul class="checks">
+        <li>You're tired of being the bottleneck</li>
+        <li>You're doing too much yourself</li>
+        <li>Your systems live mostly in your head</li>
+        <li>You want to delegate but don't fully trust the process yet</li>
+        <li>Your marketing feels inconsistent</li>
+        <li>Your operations feel scattered</li>
+        <li>You want practical help without guru nonsense</li>
+        <li>You want to learn, build, and actually follow through</li>
+        <li>You want your business to run with more consistency, clarity, and confidence</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. LIVING LIBRARY -->
+  <section id="library">
+    <div class="wrap grid2">
+      <div>
+        <span class="eyebrow">The Living Library</span>
+        <h2>Living, because business doesn't sit still.</h2>
+        <p class="lead" style="margin:1rem 0">The Living Library is living because Chris and Brandon are still building too — still testing, learning, failing, adjusting, and sharing what works in the real world right now.</p>
+        <ul class="lib-list">
+          <span>Practical courses</span><span>Templates</span><span>SOPs</span><span>Tools</span><span>Business lessons</span><span>AI resources</span><span>Marketing guidance</span><span>Operations guidance</span><span>Owner-focused systems</span>
+        </ul>
+        <a href="https://averagejoemba.com/livinglibrary" class="btn btn-primary" style="margin-top:1.5rem">Explore the Living Library →</a>
+      </div>
+      <div class="figure"><img src="event-present.jpg" alt="Live presentation"></div>
+    </div>
+  </section>
+
+  <!-- 9. LIVE EVENTS -->
+  <section class="band" id="events">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Live events</span>
+        <h2>Learn live. Ask questions. Leave with action.</h2>
+        <p class="lead">Sold-out, no-fluff workshops in the Greater Sacramento Area — The Secret Sauce, Intro to AI, and more.</p>
+      </div>
+      <div class="events">
+        <div class="event">
+          <div class="ev-l"><div class="date"><span class="d">14</span><span class="m">Jul</span></div><div><h3>Intro to AI for Your Business</h3><div class="meta">Tue · 10:00 AM · SparkStudio HQ, Loomis</div></div></div>
+          <a href="https://luma.com/h03ra4xn" class="btn btn-primary">Get Tickets →</a>
+        </div>
+        <div class="event">
+          <div class="ev-l"><div class="date"><span class="d">23</span><span class="m">Jul</span></div><div><h3>The Secret Sauce — Live</h3><div class="meta">Thu · Doors 11:30 AM · Elk Grove</div></div></div>
+          <a href="https://luma.com/g86uye1u" class="btn btn-primary">Get Tickets →</a>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:1.4rem"><a href="https://luma.com/user/avgjoemba" class="btn btn-line">View Upcoming Events</a></div>
+    </div>
+  </section>
+
+  <!-- 10. SOCIAL PROOF -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="head center">
+        <span class="eyebrow">Don't take our word for it</span>
+        <h2>Apparently, the joke got serious.</h2>
+        <p class="lead">5.0★ across 35 Google reviews.</p>
+      </div>
+      <div class="revs">
+        <div class="rev"><div class="stars">★★★★★</div><p>"I've been to two events now with Chris and Brandon. They're really cool guys and the information they provide is excellent — whether you're new or have been at it a while."</p><div class="who">Tyson · Gingerly Pest<span>Google review</span></div></div>
+        <div class="rev"><div class="stars">★★★★★</div><p>"Both times I've taken something new from it. Chris and Brandon dive into how to grow your business, and the practices apply whether you just launched or have been in business a while."</p><div class="who">Stephani Robertson<span>Google review</span></div></div>
+        <div class="rev"><div class="stars">★★★★★</div><p>"Thank you for sharing your insights on local SEO, right outside of Rocklin. Always great to walk away with actionable items. You can tell they have a heart for small business."</p><div class="who">Stacey Cordova<span>Google review</span></div></div>
+      </div>
+      <div style="text-align:center;margin-top:1.6rem"><a href="https://www.google.com/maps/place/The+Average+Joe's+MBA/@38.8038377,-121.2954158,17z/data=!4m6!3m5!1s0x809b2376b1ff4909:0x14af915effb2801c!8m2!3d38.8038377!4d-121.2954158!16s%2Fg%2F11yf618vyb" class="btn btn-line">Read all 35 reviews on Google →</a></div>
+    </div>
+  </section>
+
+  <!-- 11. FINAL CTA -->
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <h2>You don't need to build it alone.</h2>
+      <p style="font-size:1.12rem;max-width:52ch;margin:1rem auto 0;opacity:.92">If you're tired of guessing, duct-taping, and carrying the whole business in your head, The Average Joe's MBA was built for you.</p>
+      <div class="hero-cta">
+        <a href="https://averagejoemba.com/apply" class="btn btn-primary">Apply Now →</a>
+        <a href="#events" class="btn btn-line">Attend a Live Event</a>
+        <a href="#library" class="btn btn-line">Explore the Living Library</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="brand" style="margin-bottom:.7rem"><img id="footLogo" src="logo-05.jpg" alt="Logo" style="width:40px;height:40px;border-radius:8px"> Average Joe's MBA</a>
+        <p class="legacy">Build Smarter. Grow with Confidence.</p>
+        <p style="margin-top:.5rem;font-size:.9rem">Practical business help for everyday owners. Proudly based in Rocklin, CA.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#solution">The Solution</a></li>
+          <li><a href="#library">Living Library</a></li>
+          <li><a href="#events">Live Events</a></li>
+          <li><a href="https://averagejoemba.com/apply">Apply</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Rocklin, CA</h5>
+        <ul>
+          <li>6520 Lonetree Blvd #2019</li>
+          <li><a href="tel:+19164158662">(916) 415-8662</a></li>
+          <li><a href="mailto:Hello@AverageJoeMBA.com">Hello@AverageJoeMBA.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 The Average Joe's MBA — All Rights Reserved.</span>
+      <span style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="accessibility.html">Accessibility Statement</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<button class="fab" id="fab">🎛 Design Controls</button>
+<aside class="panel" id="panel" aria-label="Design controls">
+  <button class="close" id="panelClose" aria-label="Close">✕</button>
+  <h4>Design Controls</h4>
+  <p class="sub">Preview the same homepage in different looks. Pick a vibe, a tagline, and a logo — the page updates instantly.</p>
+  <div class="ctl"><span class="lbl">Website vibe</span><div class="opts" id="vibeOpts"></div></div>
+  <div class="ctl"><span class="lbl">Tagline</span><div class="opts" id="tagOpts"></div><p class="hint">Picking a tagline auto-selects its matching logo. “Build Smarter. Grow with Confidence.” is our legacy line and always lives in the footer.</p></div>
+  <div class="ctl"><span class="lbl">Logo</span><div class="logos" id="logoOpts"></div><p class="hint">Each logo carries one of the taglines. Override the auto-pick here if you like.</p></div>
+</aside>
+
+<script>
+  var vibeOptions=[{id:"field-guide",name:"Field Guide"},{id:"modern-school",name:"Modern Local Business School"},{id:"blue-collar",name:"Blue Collar MBA"},{id:"retro-campus",name:"Retro Campus, No Debt"},{id:"secret-sauce",name:"Secret Sauce Live"},{id:"operator",name:"Operator Dashboard"}];
+  var taglineOptions=[
+    {text:"Educate. Coach. Support.", logo:"logo-01.jpg"},
+    {text:"Learn. Grow. Follow Through.", logo:"logo-02.jpg"},
+    {text:"Learn it. Live it. Lean on us.", logo:"logo-03.jpg"},
+    {text:"Learn. Guide. Build.", logo:"logo-04.jpg"},
+    {text:"Learn it. Build it. Own it.", logo:"logo-05.jpg"},
+    {text:"Learn. Build. Belong.", logo:"logo-06.jpg"},
+    {text:"Entrepreneurial help for the rest of us.", logo:"logo-07.jpg"},
+    {text:"Business school for the rest of us.", logo:"logo-08.jpg"},
+    {text:"You don't need to build it alone.", logo:"logo-09.jpg"},
+    {text:"Build Smarter. Grow with Confidence.", logo:"logo-05.jpg", legacy:true}
+  ];
+  var logoOptions=["logo-01.jpg","logo-02.jpg","logo-03.jpg","logo-04.jpg","logo-05.jpg","logo-06.jpg","logo-07.jpg","logo-08.jpg","logo-09.jpg"];
+  var DEFAULT={vibe:"field-guide", tagline:4, supp:"Build smarter systems. Grow with confidence."};
+  var state={vibe:DEFAULT.vibe, tagline:DEFAULT.tagline, logo:taglineOptions[DEFAULT.tagline].logo};
+  try{var s=JSON.parse(localStorage.getItem("ajmba_v5"));if(s)state=Object.assign(state,s);}catch(e){}
+
+  var vibeWrap=document.getElementById("vibeOpts");
+  vibeOptions.forEach(function(v){var b=document.createElement("button");b.className="opt2";b.textContent=v.name;b.dataset.id=v.id;b.onclick=function(){state.vibe=v.id;apply();save();};vibeWrap.appendChild(b);});
+  var tagWrap=document.getElementById("tagOpts");
+  taglineOptions.forEach(function(t,i){var b=document.createElement("button");b.className="opt2";b.textContent=t.text+(t.legacy?" (legacy)":"");b.dataset.i=i;b.onclick=function(){state.tagline=i;state.logo=t.logo;apply();save();};tagWrap.appendChild(b);});
+  var logoWrap=document.getElementById("logoOpts");
+  logoOptions.forEach(function(src){var b=document.createElement("button");b.dataset.src=src;var im=document.createElement("img");im.src=src;im.alt="Logo option";b.appendChild(im);b.onclick=function(){state.logo=src;apply();save();};logoWrap.appendChild(b);});
+
+  function apply(){
+    document.body.setAttribute("data-vibe",state.vibe);
+    var t=taglineOptions[state.tagline];
+    document.querySelectorAll(".js-tagline").forEach(function(el){el.textContent=t.text;});
+    document.querySelectorAll(".js-supp").forEach(function(el){el.textContent=DEFAULT.supp;});
+    ["heroLogo","navLogo","footLogo"].forEach(function(id){document.getElementById(id).src=state.logo;});
+    document.querySelectorAll("#vibeOpts .opt2").forEach(function(b){b.classList.toggle("on",b.dataset.id===state.vibe);});
+    document.querySelectorAll("#tagOpts .opt2").forEach(function(b){b.classList.toggle("on",+b.dataset.i===state.tagline);});
+    document.querySelectorAll("#logoOpts button").forEach(function(b){b.classList.toggle("on",b.dataset.src===state.logo);});
+  }
+  function save(){try{localStorage.setItem("ajmba_v5",JSON.stringify(state));}catch(e){}}
+  apply();
+
+  var panel=document.getElementById("panel");
+  document.getElementById("fab").onclick=function(){panel.classList.add("open");};
+  document.getElementById("panelClose").onclick=function(){panel.classList.remove("open");};
+  var nv=document.getElementById("nav");
+  document.getElementById("menuBtn").onclick=function(){nv.classList.toggle("open");};
+  nv.querySelectorAll("a").forEach(function(a){a.onclick=function(){nv.classList.remove("open");};});
+</script>
+</body>
+</html>
